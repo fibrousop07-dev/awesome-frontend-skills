@@ -31,6 +31,23 @@ Do not use missing image files, gradient slabs, generic font fallbacks or onerro
 
 Run `audit_artifact.py` from the master skill's scripts on the static site or framework output, and fix missing assets/internal links. Also run actual browser interactions, reduced-motion and noJS checks where appropriate. Before completion save `visual-review.json` in per-site research: reviewer, status `ready` or `needs_changes`, screenshots (portfolio-relative desktop/mobile PNG paths), axes `clarity`, `hierarchy`, `typography`, `imagery`, `brand` each with `verdict` (`pass`/`needs_changes`) and a concrete `observation`, plus `unresolved` list. Only real inspection can support those entries. This is reviewer readiness, not user approval. Final validator rejects missing resources, absent reviews and unresolved issues. Up to three focused review/fix cycles; a cap reached with defects means incomplete, not success. No automatic model call merely to update todos.
 
+## Compulsory rules (apply to every run unless the user explicitly waives them)
+
+These are mandatory, not optional. Skip or alter one only when the user says so in chat for that item; record the waiver in `_research/<site-slug>/` and the final report.
+1. **Conversion playbook:** read `references/conversion-playbook.md` before planning, and build every module it lists (Part 1 for client sites; Part 1 + Part 2 for `choruscreate.com`). Omitting a module needs a one-line reason or a user waiver.
+2. **Companion skills:** follow the stage map and the owner-required frontend workflow; load each stage's skills, and say so when one is unavailable.
+3. **Evidence only:** no lorem ipsum, invented stats, reviews, prices or claims; unverified content stays a flagged owner-input slot.
+4. **Palette and look:** no pure `#000000` hero, no purple SaaS gradients, no generic template layouts; approved project palette wins.
+5. **Project rules:** per-section approval, backups before edits, never push or deploy, reduced motion and keyboard access, visual finish gate at 1440/820/390.
+6. **Finish gate:** the final report lists each playbook module as built, waived or omitted-with-reason; a missing line means the run is not finished.
+
+## Conversion and craft playbook (client builds and choruscreate.com)
+
+**Mandatory:** read `references/conversion-playbook.md` before planning any service/SMB client site or any work on `choruscreate.com`. Summary of what it enforces:
+- Client builds: Hero + Dual CTA (one high-intent, one proof CTA; no instant hero modal), USP Strip, Before/After Slider (mandatory for detailing, trades, renovation, landscaping, cleaning, restoration), 3-4 step process, real proof/reviews (verifiable metrics only), Owner About with real faces, Tiered Pricing with a Most Popular anchor, and a booking/quote flow with niche add-ons, sticky CTA and click-to-call.
+- `choruscreate.com` mode: craft-first 3D/motion desk hero with dual CTAs, proof from real shipped work and live demos (no vanity metrics), the 4-step studio pipeline, and anchored tiers/retainers per the playbook (pricing only from the verified rate source).
+- Scaffold each section as its own modular component fed by one typed content file; no lorem ipsum, no fake stats; empty slots are flagged, not filled. Palette guardrails: no pure `#000000` hero, no purple SaaS gradients, no generic template layouts. Approved project palette and per-section approval rules still win.
+
 ## Runtime adaptation (Claude Code and Codex)
 
 This skill is written for Claude Code but must also work in Codex. Detect what the runtime offers and adapt; never fail because a feature is missing.
@@ -191,6 +208,8 @@ Copies exist to protect the user until they approve; once they do, they are clut
 - List exactly what will be deleted before deleting, delete only paths inside `portfolio/` that this skill created, and report what was removed. Never touch a backup the user made themselves. If the user says not yet, leave everything and ask again after the next revision.
 
 ## Guardrails
+
+- **Compulsory rules and the conversion playbook (top of this file) bind every run; only an explicit user waiver in chat relaxes them, and the waiver is reported.**
 - Studio Fibrous brand rules (Fibrous Display, navy homepage) apply to fibrous.online only; each concept gets its own identity. Do not edit `websites/fibrous-online`.
 - One writer per folder: the build agent owns `portfolio/NN-brand/`; option agents write only to `_options/`; research agents write only to `_research/`.
 - Fictional brands only; no real client data, no copied text or assets from benchmark sites.
